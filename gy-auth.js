@@ -99,3 +99,46 @@
     return w.apply(document, arguments.length === 1 ? [h] : arguments);
   };
 })();
+
+/* ====== Bấm logo trên banner: trong bài → về danh sách bài của khoá; ở trang danh sách → về trang chủ Guangyu Hanyu ====== */
+(function () {
+  if (window.__gyLogo) return; window.__gyLogo = 1;
+  function gyLogo() {
+    var f = (location.pathname.split('/').pop() || '').toLowerCase();
+    if (/^bai-giang/.test(f)) return;
+    try { if (!document.getElementById('gy-bal')) { var st = document.createElement('style'); st.id = 'gy-bal'; st.textContent = '.brand>div>span{display:block}.brand span,.brand b,.bk,.b1,.b2,.box .sub,.lk .vi,.card .kind{text-wrap:balance}'; (document.head || document.documentElement).appendChild(st); } } catch (e) { }
+    var dich = (!f || /^index/.test(f)) ? 'https://guangyuhanyu.github.io/' : 'index.html';
+    function gan() {
+      var l = document.querySelectorAll('img');
+      for (var k = 0; k < l.length; k++) {
+        var i = l[k];
+        if (i.getAttribute('data-gy-logo')) continue;
+        var nhan = (i.getAttribute('alt') || '') + ' ' + (i.className || '');
+        if (!/logo|guangyu/i.test(nhan)) continue;
+        if (!i.closest('header,.banner,.gy-banner,.brand,.lk,.box,.gate-block,.top,.topbar')) continue;
+        if (i.closest('.slide,[class*="slide"],.stage,.deck,.wm,.watermark')) continue;
+        var cs = getComputedStyle(i);
+        if (cs.pointerEvents === 'none' || parseFloat(cs.opacity) < 0.5) continue;
+        i.setAttribute('data-gy-logo', '1');
+        if (i.closest('a[href]')) continue;
+        i.style.cursor = 'pointer'; i.title = 'Về trang chủ';
+        i.setAttribute('role', 'link'); i.setAttribute('tabindex', '0');
+        i.addEventListener('click', function (e) { e.preventDefault(); location.href = dich; });
+        i.addEventListener('keydown', function (e) { if (e.key === 'Enter') location.href = dich; });
+      }
+    }
+    gan();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gan);
+    window.addEventListener('load', gan);
+  }
+  if (typeof document !== 'undefined' && document.currentScript && document.currentScript.id === 'gy-logo-js') { gyLogo(); return; }
+  gyLogo();
+  var w = document.write;
+  document.write = function (h) {
+    if (arguments.length === 1 && typeof h === 'string') {
+      var p = h.toLowerCase().lastIndexOf('</body>');
+      if (p > -1) h = h.slice(0, p) + '<script>(' + gyLogo.toString() + ')()<\/script>' + h.slice(p);
+    }
+    return w.apply(document, arguments.length === 1 ? [h] : arguments);
+  };
+})();
