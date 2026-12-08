@@ -61,3 +61,41 @@
     }
   };
 })();
+
+/* ====== Tự điền tên: học viên đã đăng nhập bằng mã thì không phải nhập lại tên khi làm bài ====== */
+(function () {
+  if (window.__gyTen) return; window.__gyTen = 1;
+  function ten() {
+    try { var G = window.GY || {}, s = (G.rawSession && G.rawSession()) || (G.session && G.session()); return s && s.name ? String(s.name).trim() : ''; } catch (e) { return ''; }
+  }
+  function gyDienTen(N) {
+    if (!N) return;
+    window.GY_TEN = N;
+    try { localStorage.setItem('gy-name', N); } catch (e) { }
+    function dien() {
+      var l = document.querySelectorAll('#nameIn,#studentName,#nm,#sname');
+      for (var k = 0; k < l.length; k++) {
+        var i = l[k];
+        if (i.getAttribute('data-gy-ten') && i.value === N) continue;
+        i.value = N; i.readOnly = true; i.setAttribute('data-gy-ten', '1');
+        i.title = 'Tên theo mã học viên đã đăng nhập';
+        i.style.background = 'rgba(120,140,150,.08)';
+        try { i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) { }
+      }
+    }
+    dien();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dien);
+    try { new MutationObserver(dien).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) { }
+  }
+  /* trang mở tự do có nạp gy-auth.js */
+  gyDienTen(ten());
+  /* trang khoá: chèn đoạn tự điền vào bài vừa giải mã trước khi hiện ra */
+  var w = document.write;
+  document.write = function (h) {
+    if (arguments.length === 1 && typeof h === 'string') {
+      var N = ten(), p = h.toLowerCase().lastIndexOf('</body>');
+      if (N && p > -1) h = h.slice(0, p) + '<script>(' + gyDienTen.toString() + ')(' + JSON.stringify(N).replace(/</g, '\\u003c') + ')<\/script>' + h.slice(p);
+    }
+    return w.apply(document, arguments.length === 1 ? [h] : arguments);
+  };
+})();
