@@ -387,7 +387,7 @@ $('#subBtn').onclick=()=>{const left=Q.map((q,i)=>i).filter(i=>isG(Q[i])&&!answe
 /* ---- gửi bài: giữ đúng định dạng nhận của Thầy ---- */
 const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(blob)});
 $('#sendBtn').onclick=async()=>{const M=$('#sendMsg'),B=$('#sendBtn');B.disabled=true;M.className='msg';M.textContent='Đang gửi… (file ghi âm có thể mất vài giây)';
- try{const audios=[];for(const [i,r] of Object.entries(recs)){const ext=/mp4|aac|m4a/.test(r.mime)?'m4a':(/ogg/.test(r.mime)?'ogg':'webm');audios.push({q:+i,task:Q[i].task,mime:r.mime,ext,data:await b64(r.blob)})}
+ try{const audios=[];for(const [i,r] of Object.entries(recs)){const ext=/mp4|aac|m4a/.test(r.mime)?'m4a':(/ogg/.test(r.mime)?'ogg':'webm');audios.push({q:+i,task:Q[i].task,ins:Q[i].ins,mime:r.mime,ext,data:await b64(r.blob)})}
   let wrongTxt=RES.wrong.map(i=>'['+SECS.find(s=>s[0]===Q[i].sec)[3]+'] '+ctx(i)+' → '+aTxt(i)+(Q[i].t==='wrong'?' (câu sai là: ':' (đúng: ')+cTxt(i)+')').join('\n');
   const wr=RES.sp.filter(i=>(writes[i]||'').trim()).map(i=>'[Viết] '+Q[i].task+' → '+writes[i].trim());
   if(wr.length)wrongTxt+=(wrongTxt?'\n':'')+wr.join('\n');
