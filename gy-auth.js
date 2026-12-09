@@ -66,7 +66,7 @@
 (function () {
   if (window.__gyTen) return; window.__gyTen = 1;
   function ten() {
-    try { var G = window.GY || {}, s = (G.rawSession && G.rawSession()) || (G.session && G.session()); return s && s.name ? String(s.name).trim() : ''; } catch (e) { return ''; }
+    try { var G = window.GY || {}, s = (G.rawSession && G.rawSession()) || (G.session && G.session()); return s && s.name ? String(s.name).trim() + (/^\d{8}$/.test(String(s.code || '')) ? ' #' + s.code : '') : '';  /* kèm mã 8 số để Thầy ghép bài đúng người */ } catch (e) { return ''; }
   }
   function gyDienTen(N) {
     if (!N) return;
