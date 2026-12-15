@@ -8,7 +8,7 @@
   var css = '.av3 .gy-anh{position:absolute;inset:15%;border-radius:50%;overflow:hidden;display:flex;padding:0!important;background:#fff}' +
     '.av3 .gy-anh img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;display:block}' +
     '.av3 .gy-anh.doi img+img{border-left:1.5px solid #fff}';
-  function tenSach(s) { return String(s || '').replace(/\s+/g, ''); }
+  function tenSach(s) { return String(s || '').replace(/\s+/g, '').replace(/AI(?=小语)/g, ''); }
   function anh() {
     document.querySelectorAll('.av3').forEach(function (b) {
       if (b.querySelector('.gy-anh')) return;
