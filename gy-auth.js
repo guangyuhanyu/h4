@@ -251,3 +251,17 @@
   }
   setInterval(gan, 1500);   /* trang bài khoá viết lại cả trang sau khi giải mã → gắn lại */
 })();
+
+/* ====== Bài giảng khoá: nạp gy-bosung.js (màu đáp án nghe, nút nghe, ảnh nhân vật) vào bài vừa giải mã ====== */
+(function () {
+  if (window.__gyNapBS) return; window.__gyNapBS = 1;
+  if (!/^bai-giang/i.test(location.pathname.split('/').pop() || '')) return;
+  var w = document.write;
+  document.write = function (h) {
+    if (arguments.length === 1 && typeof h === 'string' && h.indexOf('gy-bosung.js') < 0) {
+      var p = h.toLowerCase().lastIndexOf('</body>');
+      if (p > -1) { window.__gyBoSung = 0; h = h.slice(0, p) + '<script src="gy-bosung.js?v=1"><\/script>' + h.slice(p); }
+    }
+    return w.apply(document, arguments.length === 1 ? [h] : arguments);
+  };
+})();
