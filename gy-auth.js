@@ -293,3 +293,6 @@
   var w0 = document.write;
   document.write = function (h) { try { if (typeof h === 'string' && h.length > 3000 && /<html|<body/i.test(h)) gui(); } catch (e) { } return w0.apply(document, arguments); };
 })();
+
+/* Mở bài khi mạng yếu (sw.js ở trang gốc) */
+(function(){try{if(!('serviceWorker' in navigator))return;if(location.protocol!=='https:'&&location.hostname!=='localhost')return;var dk=function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};if(document.readyState==='complete')dk();else addEventListener('load',dk)}catch(e){}})();
