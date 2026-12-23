@@ -265,3 +265,31 @@
     return w.apply(document, arguments.length === 1 ? [h] : arguments);
   };
 })();
+
+/* tiến độ xem bài (Guangyu Hanyu): học viên mở được bài thì ghi lại để Thầy theo dõi */
+(function () {
+  var SBU = 'https://tifzrefqfygavobfjysi.supabase.co', SBK = 'sb_publishable_PS5aOpMFzG8tC25KC5yFMg_XZFV1uli';
+  var p = location.pathname.split('/'), repo = (p[1] || '').toLowerCase(), trang = decodeURIComponent(p[p.length - 1] || '');
+  if (!/^[hq][0-9]$/.test(repo) || !/\.html$/i.test(trang) || trang === 'index.html') return;
+  function ma() {
+    var tam = null;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i), v = localStorage.getItem(k);
+        if (!v || v.charAt(0) !== '{') continue;
+        try {
+          var o = JSON.parse(v), c = o && String(o.code || '');
+          if (/^\d{8}$/.test(c)) { if (k.indexOf(repo) >= 0 || k.indexOf(repo.replace(/^h/, 'hy')) >= 0) return c; tam = tam || c; }
+        } catch (e) { }
+      }
+    } catch (e) { }
+    return tam;
+  }
+  var daGui = false;
+  function gui() {
+    if (daGui) return; var m = ma(); if (!m) return; daGui = true;
+    try { fetch(SBU + '/rest/v1/rpc/ghi_xem_bai', { method: 'POST', keepalive: true, headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_ma: m, p_khoa: repo, p_trang: trang }) }).catch(function () { }); } catch (e) { }
+  }
+  var w0 = document.write;
+  document.write = function (h) { try { if (typeof h === 'string' && h.length > 3000 && /<html|<body/i.test(h)) gui(); } catch (e) { } return w0.apply(document, arguments); };
+})();
