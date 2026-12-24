@@ -296,3 +296,18 @@
 
 /* Mở bài khi mạng yếu (sw.js ở trang gốc) */
 (function(){try{if(!('serviceWorker' in navigator))return;if(location.protocol!=='https:'&&location.hostname!=='localhost')return;var dk=function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};if(document.readyState==='complete')dk();else addEventListener('load',dk)}catch(e){}})();
+
+/* ====== Thầy tự sửa trang bài (✏️ sửa chữ · 📝 Thầy dặn · 📣 thông báo) – mã chung ở /tai-nguyen/js/gy-thay.js ====== */
+(function () {
+  if (window.__gyThayNap) return; window.__gyThayNap = 1;
+  var SRC = '/tai-nguyen/js/gy-thay.js?v=1';
+  var w = document.write;
+  document.write = function (h) {
+    if (arguments.length === 1 && typeof h === 'string' && h.length > 3000 && /<\/body>/i.test(h)) {
+      var p = h.toLowerCase().lastIndexOf('</body>'); h = h.slice(0, p) + '<script src="' + SRC + '"><\/script>' + h.slice(p);
+    }
+    return w.apply(document, arguments.length === 1 ? [h] : arguments);
+  };
+  function nap() { if (document.getElementById('gy-thay-goc') || document.querySelector('script[src^="/tai-nguyen/js/gy-thay.js"]')) return; var s = document.createElement('script'); s.src = SRC; document.body.appendChild(s); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', nap); else nap();
+})();
