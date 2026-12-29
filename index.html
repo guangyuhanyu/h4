@@ -288,7 +288,7 @@ const cnt=id=>LESSONS.filter(l=>l.category===id).length;
 function renderMember(){
   const el=$('#member');if(!HAS_GY){el.innerHTML='';return}
   const s=GY.session(),raw=GY.rawSession();
-  if(s){el.innerHTML=`<span class="m-ok">🔓</span><span class="m-txt">Xin chào <b>${s.name||'bạn'}</b><span class="gyXemO"></span></span><button type="button" id="mOut" class="m-link">Đổi mã</button>`;
+  if(s){el.innerHTML=`<span class="m-ok">🔓</span><span class="m-txt"><span class="gyXemO"></span></span><button type="button" id="mOut" class="m-link">Đổi mã</button>`;
     $('#mOut').onclick=()=>{GY.logout();unlockLinks().then(()=>{renderMember();renderAll()})};return}
   el.innerHTML=`<span class="m-lock">🔒</span><span class="m-txt">${raw&&new Date(raw.exp)<new Date()?'<b style="color:var(--seal)">Mã đã hết hạn.</b> ':''}Bài 1 học thử miễn phí. Nhập <b>mã học viên</b> để mở các bài khác:</span>
    <span class="m-form"><input id="mCode" placeholder="XXXXXXXX" inputmode="numeric" autocomplete="off" spellcheck="false"><button type="button" id="mGo">Mở khóa</button></span><span class="m-msg" id="mMsg"></span>`;
@@ -343,4 +343,4 @@ if(HAS_GY){
  window.addEventListener('pageshow',e=>{if(e.persisted)syncNow()});
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
 }
-</script><script src="https://guangyuhanyu.github.io/tai-nguyen/js/gy-chan-trang.js?v=6" defer></script></body></html>
+</script><script src="https://guangyuhanyu.github.io/tai-nguyen/js/gy-chan-trang.js?v=7" defer></script></body></html>
